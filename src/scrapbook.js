@@ -1961,7 +1961,7 @@ export class ScrapbookManager {
       }
     });
 
-    const isMobileMode = () => window.innerWidth < 860;
+    const isMobileMode = () => window.innerWidth < 860 && window.innerHeight > window.innerWidth;
 
     let mobileView = isMobileMode();
     let stopIdx = 0;

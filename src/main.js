@@ -440,6 +440,11 @@ function resetJourney() {
 function enterExperience(resumeSaved = false) {
   sound.unlock();
   sound.playClick();
+  try {
+    if (window.matchMedia?.('(pointer: coarse)')?.matches && screen.orientation?.lock) {
+      screen.orientation.lock('landscape').catch(() => {});
+    }
+  } catch {}
 
   if (resumeSaved) {
     const saved = loadState();

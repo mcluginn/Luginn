@@ -3867,3 +3867,302 @@ html, body {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ========================================================
+   FORCE LANDSCAPE ON MOBILE + COMPACT LANDSCAPE LAYOUT
+   ======================================================== */
+.rotate-overlay {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 760px) {
+  .rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: radial-gradient(circle at 50% 42%, #151b2a 0%, #090c14 75%, #05070c 100%);
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .rotate-card {
+    max-width: 310px;
+    text-align: center;
+    padding: 28px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(216, 166, 87, 0.32);
+    background: rgba(14, 18, 28, 0.88);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+
+  .rotate-phone-svg {
+    display: block;
+    margin: 0 auto 14px;
+    animation: rotatePhoneHint 2.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .rotate-kicker {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .rotate-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .rotate-sub {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: rgba(243, 241, 236, 0.76);
+  }
+}
+
+@keyframes rotatePhoneHint {
+  0%, 15% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .start-vignette {
+    padding: 10px 18px;
+  }
+  .cinema-kicker {
+    margin-bottom: 4px;
+  }
+  .start-center h1 {
+    font-size: clamp(1.6rem, 6.5dvh, 2.2rem);
+  }
+  .cinema-rule {
+    margin: 7px auto;
+  }
+  .cinema-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  .cinema-lead {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  .loading-status-wrap {
+    margin-bottom: 10px;
+  }
+  .btn-cinema-primary {
+    padding: 8px 22px;
+    font-size: 0.76rem;
+  }
+  .start-tip {
+    font-size: 0.66rem;
+  }
+
+  .hud-top-bar {
+    top: calc(8px + var(--sat));
+  }
+  .hud-btn:not(.hud-btn-scrapbook) {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 0.66rem;
+  }
+  .hud-btn.icon-only {
+    width: 28px;
+    padding: 0;
+  }
+  .hud-btn.hud-btn-scrapbook {
+    height: 36px;
+    padding: 0 12px 0 9px;
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+  .joystick-zone {
+    width: 82px;
+    height: 82px;
+    bottom: calc(10px + var(--sab));
+  }
+  .joystick-base {
+    width: 70px;
+    height: 70px;
+  }
+  .joystick-thumb {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dialogue-overlay {
+    padding: 8px calc(14px + var(--sar)) calc(10px + var(--sab)) calc(14px + var(--sal));
+  }
+  .dialogue-letterbox {
+    max-width: min(620px, 84vw);
+    padding: 9px 14px 8px;
+  }
+  .dialogue-speaker-row {
+    margin-bottom: 4px;
+    gap: 8px;
+  }
+  .dialogue-portrait {
+    width: 28px;
+    height: 28px;
+  }
+  .dialogue-text {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    min-height: 26px;
+    margin-bottom: 6px;
+  }
+  .dialogue-footer {
+    padding-top: 5px;
+  }
+
+  .modal-backdrop {
+    padding: calc(6px + var(--sat)) calc(10px + var(--sar)) calc(6px + var(--sab)) calc(10px + var(--sal));
+  }
+  .modal-card {
+    max-width: min(94vw, 760px);
+    max-height: calc(100dvh - 12px);
+  }
+  .modal-header {
+    padding: 7px 12px;
+  }
+  .modal-header h2 {
+    font-size: 0.94rem;
+  }
+  .modal-badge {
+    font-size: 0.58rem;
+  }
+  .modal-body {
+    padding: 8px 12px;
+    gap: 7px;
+  }
+  .stage3d-wrap {
+    min-height: 140px;
+    max-height: 50dvh;
+    aspect-ratio: 16 / 9;
+  }
+  .meter2k-svg {
+    width: 50px;
+    height: 112px;
+  }
+  .btn-shoot-hold {
+    padding: 8px 14px;
+    font-size: 0.76rem;
+  }
+  .ck-deck,
+  .ck-puzzle-card {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .ck-feature-btn {
+    padding: 5px 6px;
+    font-size: 0.66rem;
+  }
+  .ck-key-btn {
+    padding: 6px;
+    font-size: 0.76rem;
+  }
+  .ck-puzzle-prompt {
+    font-size: 0.88rem;
+  }
+  .ck-answer-btn {
+    padding: 7px 10px;
+    font-size: 0.84rem;
+  }
+  .arcade-deck {
+    padding: 6px 10px;
+    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .deck-btn {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+  .btn-primary {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .sb-backdrop-scrim {
+    padding: calc(6px + var(--sat)) calc(12px + var(--sar)) calc(6px + var(--sab)) calc(12px + var(--sal));
+  }
+  .sb-chrome-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .sb-brand {
+    display: none;
+  }
+  .sb-tabs {
+    order: 0;
+    width: auto;
+    flex: 1;
+    justify-content: center;
+  }
+  .sb-tab-btn {
+    padding: 4px 10px;
+    font-size: 0.66rem;
+  }
+  .sb-close-btn {
+    padding: 4px 11px;
+    font-size: 0.68rem;
+  }
+  .sb-book-viewport {
+    padding: 4px 0;
+  }
+  .sb-open-book {
+    height: calc(100dvh - 80px);
+    width: min(calc((100dvh - 80px) * 1.56), calc(100vw - 24px - var(--sal) - var(--sar)));
+    padding: 8px;
+  }
+  .sb-cover-book {
+    height: calc(100dvh - 80px);
+    width: min(calc((100dvh - 80px) * 0.74), calc(100vw - 40px));
+    padding: 14px 14px 14px 20px;
+  }
+  .sb-cover-stitch {
+    padding: 14px 12px;
+  }
+  .sb-foil-title {
+    font-size: 1.55rem;
+    margin: 6px 0;
+  }
+  .sb-foil-rule {
+    margin: 2px 0 8px;
+  }
+  .sb-cover-open-cta {
+    margin-top: 12px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+  }
+  .sb-nav-pill {
+    padding: 4px 13px;
+    font-size: 0.7rem;
+  }
+  .sb-spread-label {
+    font-size: 0.72rem;
+  }
+  .sb-editorial-note {
+    padding: 3px 7px;
+    font-size: 0.56rem;
+    line-height: 1.3;
+  }
+  .sb-stamp {
+    font-size: 0.5rem;
+    padding: 1px 6px;
+  }
+  .sb-print-label {
+    font-size: 0.46rem;
+    padding-top: 3px;
+  }
+}
