@@ -1,0 +1,12 @@
+*.mov
+*.log
+.git
+.DS_Store
+Thumbs.db
+node_modules
+scripts
+docs
+serve.mjs
+README.md
+assets/personal/README.txt
+assets/cutscenes/README.md

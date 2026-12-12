@@ -1,0 +1,186 @@
+{
+  "photos": {
+    "./assets/personal/memories/album/campus_01_adviser.jpg": {
+      "stamp": "BSME Instructors",
+      "label": "BSME ADVISER",
+      "caption": "In front of the red binders with fellow faculty, S.Y. 2023–2024."
+    },
+    "./assets/personal/memories/mem_07_sir_ginn_cake.jpg": {
+      "stamp": "SIR GINN",
+      "label": "MathDaddy",
+      "caption": "One chocolate cake and a room full of noise you never get tired of."
+    },
+    "./assets/personal/memories/album/adv_01_baguio_horse.jpg": {
+      "stamp": "MINES VIEW · BAGUIO",
+      "label": "",
+      "caption": "Sitting atop Whisky under the pine trees at Mines View."
+    },
+    "./assets/personal/memories/album/adv_04_castle.jpg": {
+      "stamp": "HIGHLANDS KEEP",
+      "label": "",
+      "caption": "Stopping by the stone battlements high in the cool breeze."
+    },
+    "./assets/personal/memories/album/adv_12_bridge_riders.jpg": {
+      "stamp": "OPEN WATER",
+      "label": "Caliraya",
+      "caption": "Helmets on at the seawall, blue sky, calm cove, and two wheels parked nearby."
+    },
+    "./assets/personal/memories/album/fun_03_court_crew.jpg": {
+      "stamp": "MGA KABABATA",
+      "label": "KABABATA",
+      "caption": "Swimming night with mga kababata."
+    }
+  },
+  "pages": {
+    "10": {
+      "headerLabel": "IN FRONT OF THE BOARD",
+      "lines": [
+        "From sitting in the back row to standing at the front, passing on more than formulas."
+      ]
+    },
+    "11": {
+      "headerLabel": "OATH TAKING",
+      "lines": [
+        "Hand raised, not just promise, but doing the very best to serve with professionalism"
+      ]
+    },
+    "12": {
+      "headerLabel": "The 3 Idiots ng ME",
+      "lines": [
+        "Behind the red binders and long afternoons, advising, teaching, and still learning."
+      ]
+    },
+    "14": {
+      "headerLabel": "BSME HALL",
+      "lines": [
+        "Every time na may opportunity stepping up to the mic sharing the craft with the next batch."
+      ]
+    },
+    "15": {
+      "headerLabel": "ACT III · OPEN ROAD",
+      "lines": [
+        "One of the biggest adventures with my motorcycle, yang ganyan kalayo na rides"
+      ]
+    },
+    "16": {
+      "headerLabel": "CURIOUS HANDS",
+      "lines": [
+        "Lightsabers and wizard robes, still the same curious kid, just with better props now."
+      ]
+    },
+    "17": {
+      "headerLabel": "FACULTY ROOM",
+      "lines": [
+        "Surprised by co-faculty who turned an ordinary workday into an extraordinary day"
+      ]
+    },
+    "18": {
+      "headerLabel": "ME CLASSROOM",
+      "lines": [
+        "Surprised by the whole BSME who turned an ordinary workday into an extraordinary day"
+      ]
+    },
+    "19": {
+      "headerLabel": "Engineering Days",
+      "lines": [
+        "with Engineering Faculty"
+      ]
+    },
+    "20": {
+      "headerLabel": "Mass Induction",
+      "lines": [
+        "With ME Officers"
+      ]
+    },
+    "21": {
+      "headerLabel": "ME First Day",
+      "lines": []
+    },
+    "22": {
+      "headerLabel": "COLLEGE OF ENGINEERING",
+      "lines": [
+        "College of Engineering, every face that shared the same halls."
+      ]
+    },
+    "25": {
+      "headerLabel": "CONCERT LIGHTS",
+      "lines": [
+        "Nothing beats the feeling of hearing and seeing your idols perform in front of you"
+      ]
+    },
+    "26": {
+      "headerLabel": "MGA KABABATA",
+      "lines": [
+        "Swimming with mga kababata"
+      ]
+    },
+    "30": {
+      "headerLabel": "BICOL HORIZON",
+      "lines": [
+        "Every angle of the cone, from morning ATV dirt to a quiet dusk view."
+      ]
+    },
+    "31": {
+      "headerLabel": "WATER & COAST",
+      "lines": []
+    },
+    "33": {
+      "headerLabel": "PARA KAY AMA",
+      "lines": [
+        "Toyoin kong Ama haha"
+      ]
+    },
+    "34": {
+      "headerLabel": "FAMILY · RECOGNITION DAY",
+      "lines": []
+    },
+    "01": {
+      "headerLabel": "EARLY YEARS · BEGINNING",
+      "lines": [
+        "First blessing, and first birthday cake"
+      ]
+    },
+    "05": {
+      "headerLabel": "UN DAY & TOGA",
+      "lines": [
+        "Fast asleep as Mr. India then straight-faced for graduation haha."
+      ]
+    },
+    "06": {
+      "headerLabel": "MARCH 27, 2003",
+      "lines": [
+        "Literal na di umiimik dati hahaha"
+      ]
+    },
+    "07": {
+      "headerLabel": "ACT I · FIRST LOVE",
+      "lines": [
+        "Ball is life"
+      ]
+    },
+    "08": {
+      "headerLabel": "ALTAS · #18",
+      "lines": [
+        "Still the first love, even when the knees and foot complain."
+      ]
+    },
+    "09": {
+      "headerLabel": "ACT II · NIGHT LAMP",
+      "lines": [
+        "Work by day, reviewers by night, three small cards earned one late night at a time. Never naging madali pero lagi up sa challenges para sa pangarap"
+      ]
+    },
+    "03": {
+      "headerLabel": "Noong ako ay bata pa",
+      "lines": [
+        "Sarap kurutin ng pisngi hahaha"
+      ]
+    },
+    "04": {
+      "headerLabel": "Abay",
+      "lines": [
+        "White barong on the red carpet and oversized cargo jeans, still figuring out where to look for the camera."
+      ]
+    }
+  }
+}

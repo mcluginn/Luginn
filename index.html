@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0e16" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Mc Luginn Seña · Then to Now</title>
+  <link rel="icon" type="image/png" href="./assets/portraits/mc_luginn.png" />
+  <link rel="stylesheet" href="./styles.css?v=23" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="webgl-container" aria-label="3D Memory Loft"></div>
+
+  <!-- CINEMATIC START SCREEN OVER LIVE 3D LOFT -->
+  <section id="start-screen" class="start-screen">
+    <div class="start-vignette">
+      <div class="start-center">
+        <span class="cinema-kicker">A BIRTHDAY WALK</span>
+        <h1>Mc Luginn</h1>
+        <div class="cinema-rule"></div>
+        <p class="cinema-subtitle">Then to Now</p>
+        <p class="cinema-lead">
+          Walk through the room, one memory at a time.
+        </p>
+
+        <div id="loading-status-wrap" class="loading-status-wrap">
+          <div class="loading-label">
+            <span id="loading-status-text">Loading scene...</span>
+            <span id="loading-pct">0%</span>
+          </div>
+          <div class="meter-bar"><div id="loading-fill" class="meter-fill"></div></div>
+        </div>
+
+        <div class="start-actions">
+          <button id="btn-enter-story" class="btn-cinema-primary" type="button" disabled>
+            Loading...
+          </button>
+          <button id="btn-resume-story" class="btn-cinema-ghost hidden" type="button">
+            Continue Saved Walk
+          </button>
+        </div>
+      </div>
+      <p class="start-tip">Move mouse or drag to look · WASD or stick to walk · Click objects to inspect</p>
+    </div>
+  </section>
+
+  <!-- MINIMAL FILM HUD -->
+  <div id="hud-layer" class="hud-layer hidden">
+    <header class="hud-top-bar">
+      <div class="hud-whisper">
+        <span id="mission-kicker" class="mission-kicker">ACT I · FIRST LOVE</span>
+        <span id="mission-instruction" class="mission-instruction">Step over to the hoop and the old cabinet.</span>
+      </div>
+
+      <div class="hud-utility-group">
+        <button id="btn-auto-walk" class="hud-btn" type="button" title="Guide me there">
+          <span class="btn-label">Guide</span>
+        </button>
+        <button id="btn-scrapbook" class="hud-btn hud-btn-scrapbook" type="button" title="Memory Scrapbook">
+          <svg class="sb-hud-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3" width="16.5" height="18" rx="2.2" fill="#4a2e19" stroke="#e4ba73" stroke-width="1.5" />
+            <line x1="7" y1="3" x2="7" y2="21" stroke="#d8a657" stroke-width="1.4" />
+            <rect x="9.2" y="6.2" width="8" height="9.2" rx="0.8" fill="#f7f1e3" />
+            <rect x="10.4" y="7.4" width="5.6" height="5.2" rx="0.4" fill="#2a3b4e" />
+            <circle cx="12.1" cy="9.2" r="0.85" fill="#f6d38b" />
+            <path d="M10.4 12.6L12.6 10.6L14.2 11.9L15.1 11.1L16 12.6H10.4Z" fill="#7aa7c7" />
+            <path d="M16.2 21V17.4L17.6 18.6L19 17.4V21" fill="#d97757" stroke="#f4ce86" stroke-width="0.9" stroke-linejoin="round" />
+          </svg>
+          <span class="btn-label">Scrapbook</span>
+          <span id="scrapbook-badge" class="hud-unread-dot hidden" aria-hidden="true"></span>
+        </button>
+        <button id="btn-journal" class="hud-btn" type="button" title="Archive Journal">
+          <span class="btn-label">Archive</span>
+        </button>
+        <button id="btn-mute" class="hud-btn icon-only" type="button" title="Mute / Unmute" aria-label="Toggle Sound">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        </button>
+        <button id="btn-reset" class="hud-btn icon-only" type="button" title="Restart Story" aria-label="Restart Story">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TRANSPARENT CINEMA ACT TITLE CARD -->
+    <div id="act-banner" class="act-banner hidden" aria-hidden="true">
+      <span id="act-kicker" class="act-kicker">ACT I</span>
+      <div class="act-rule"></div>
+      <h2 id="act-title" class="act-title">First Love</h2>
+    </div>
+
+    <!-- TOUCH CONTROLS -->
+    <div id="touch-controls-layer" class="touch-controls-layer">
+      <div id="joystick-zone" class="joystick-zone" aria-label="Move Joystick">
+        <div id="joystick-base" class="joystick-base">
+          <div id="joystick-thumb" class="joystick-thumb"></div>
+        </div>
+      </div>
+
+      <div class="interact-zone">
+        <button id="btn-interact" class="btn-interact hidden" type="button">
+          <span class="interact-dot" aria-hidden="true"></span>
+          <span id="interact-label" class="interact-label">Inspect</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CINEMATIC SUBTITLE LETTERBOX DIALOGUE -->
+  <section id="dialogue-overlay" class="dialogue-overlay hidden" aria-live="polite">
+    <div id="dialogue-card" class="dialogue-letterbox">
+      <div class="dialogue-speaker-row">
+        <img id="dialogue-portrait" src="./assets/portraits/mc_luginn.png" alt="Mc Luginn" class="dialogue-portrait" />
+        <div class="dialogue-speaker-meta">
+          <span id="dialogue-speaker" class="dialogue-speaker">MC LUGINN</span>
+          <span id="dialogue-subrole" class="dialogue-subrole">Storyteller</span>
+        </div>
+      </div>
+
+      <p id="dialogue-text" class="dialogue-text"></p>
+
+      <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+
+      <div class="dialogue-footer">
+        <span id="dialogue-progress-hint" class="dialogue-progress-hint">Tap to continue</span>
+        <button id="dialogue-next" class="dialogue-next-btn" type="button">
+          <span>Continue</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBTLE STATUS TOAST -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- EDITORIAL KEEPSAKE MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modal-badge" class="modal-badge">ARCHIVE</span>
+          <h2 id="modal-title">Memory</h2>
+        </div>
+        <button id="btn-modal-close" class="btn-modal-close" type="button" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN AAA CINEMA CUTSCENE LAYER -->
+  <div id="cinema-cutscene-layer" class="cinema-cutscene-layer hidden" role="dialog" aria-modal="true" aria-label="Story Cutscene"></div>
+
+  <!-- PHYSICAL FLIPBOOK SCRAPBOOK LAYER -->
+  <div id="scrapbook-layer" class="scrapbook-layer hidden" role="dialog" aria-modal="true" aria-label="Birthday Memory Scrapbook"></div>
+
+  <script type="module" src="./src/main.js?v=37"></script>
+</body>
+</html>
