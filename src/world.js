@@ -1156,7 +1156,12 @@ export class StoryWorld {
     this.scene.background = new THREE.Color(0x070a12);
     this.scene.fog = new THREE.FogExp2(0x070a12, 0.018);
 
-    this.camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.08, 120);
+    this.camera = new THREE.PerspectiveCamera(
+      this._getResponsiveFov(window.innerWidth, window.innerHeight),
+      window.innerWidth / window.innerHeight,
+      0.08,
+      120
+    );
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
       powerPreference: 'high-performance',
@@ -1242,10 +1247,16 @@ export class StoryWorld {
     this.composer.addPass(new OutputPass());
   }
 
+  _getResponsiveFov(w, h) {
+    const aspect = w / Math.max(1, h);
+    return aspect < 0.85 ? 72 : 58;
+  }
+
   _onResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.camera.aspect = w / h;
+    this.camera.fov = this._getResponsiveFov(w, h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);

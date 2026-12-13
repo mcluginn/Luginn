@@ -48,6 +48,12 @@ const btnJournal = document.getElementById('btn-journal');
 const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnMute = document.getElementById('btn-mute');
 const btnReset = document.getElementById('btn-reset');
+const inappHint = document.getElementById('inapp-hint');
+
+const isInAppBrowser = /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
+if (inappHint && isInAppBrowser) {
+  inappHint.classList.remove('hidden');
+}
 
 const ICON_FS_ENTER = `
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
