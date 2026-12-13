@@ -454,7 +454,7 @@ export class VignetteManager {
 
       ctx.fillStyle = '#7a6856';
       ctx.font = '700 15px system-ui, sans-serif';
-      ctx.fillText('THEN TO NOW · DEC 12', 540, 1266);
+      ctx.fillText('THEN TO NOW · DEC 7', 540, 1266);
 
       previewImg.src = canvas.toDataURL('image/png');
     };

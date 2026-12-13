@@ -150,7 +150,7 @@ const BOOK_STOPS = [
           caption: 'A party hat, a cartoon birthday cake, and a giant blue balloon.',
           frameStyle: 'cotton',
           tape: 'top',
-          label: 'DEC 12 · 1ST BDAY',
+          label: 'DEC 7 · 1ST BDAY',
           tilt: '2.0deg',
           style: 'right: 5%; top: 44%; width: 54%; z-index: 5;'
         })}
