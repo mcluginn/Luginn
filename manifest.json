@@ -1,0 +1,17 @@
+{
+  "name": "Mc Luginn · Then to Now",
+  "short_name": "Mc Luginn",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0e16",
+  "theme_color": "#0b0e16",
+  "icons": [
+    {
+      "src": "./assets/portraits/mc_luginn.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

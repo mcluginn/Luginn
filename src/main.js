@@ -45,8 +45,26 @@ const interactLabel = document.getElementById('interact-label');
 const toastBanner = document.getElementById('toast-banner');
 
 const btnJournal = document.getElementById('btn-journal');
+const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnMute = document.getElementById('btn-mute');
 const btnReset = document.getElementById('btn-reset');
+
+const ICON_FS_ENTER = `
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <line x1="21" y1="3" x2="14" y2="10" />
+    <line x1="3" y1="21" x2="10" y2="14" />
+  </svg>
+`;
+const ICON_FS_EXIT = `
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="4 14 10 14 10 20" />
+    <polyline points="20 10 14 10 14 4" />
+    <line x1="14" y1="10" x2="21" y2="3" />
+    <line x1="3" y1="21" x2="10" y2="14" />
+  </svg>
+`;
 
 const ICON_SOUND_ON = `
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -440,11 +458,9 @@ function resetJourney() {
 function enterExperience(resumeSaved = false) {
   sound.unlock();
   sound.playClick();
-  try {
-    if (window.matchMedia?.('(pointer: coarse)')?.matches && screen.orientation?.lock) {
-      screen.orientation.lock('landscape').catch(() => {});
-    }
-  } catch {}
+  if (isTouchDevice()) {
+    enterImmersiveFullscreen();
+  }
 
   if (resumeSaved) {
     const saved = loadState();
@@ -554,8 +570,97 @@ btnJournal.addEventListener('click', () => {
   );
 });
 
+function isTouchDevice() {
+  return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches || navigator.maxTouchPoints > 0);
+}
+
+function isFullscreenSupported() {
+  const root = document.documentElement;
+  return Boolean(
+    (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+      (root.requestFullscreen || root.webkitRequestFullscreen)
+  );
+}
+
+function getFullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function syncFullscreenButton() {
+  if (!btnFullscreen) return;
+  const active = Boolean(getFullscreenElement());
+  btnFullscreen.innerHTML = active ? ICON_FS_EXIT : ICON_FS_ENTER;
+  btnFullscreen.title = active ? 'Exit Fullscreen' : 'Enter Fullscreen';
+  btnFullscreen.setAttribute('aria-label', active ? 'Exit Fullscreen' : 'Enter Fullscreen');
+}
+
+async function lockLandscapeBestEffort() {
+  try {
+    if (isTouchDevice() && screen.orientation?.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch {}
+}
+
+async function enterImmersiveFullscreen() {
+  const root = document.documentElement;
+  if (isFullscreenSupported() && !getFullscreenElement()) {
+    try {
+      if (root.requestFullscreen) {
+        try {
+          await root.requestFullscreen({ navigationUI: 'hide' });
+        } catch {
+          await root.requestFullscreen();
+        }
+      } else if (root.webkitRequestFullscreen) {
+        root.webkitRequestFullscreen();
+      }
+    } catch {}
+  }
+  await lockLandscapeBestEffort();
+  if (isTouchDevice()) {
+    try {
+      window.scrollTo(0, 1);
+      setTimeout(() => window.scrollTo(0, 1), 150);
+    } catch {}
+  }
+  window.dispatchEvent(new Event('resize'));
+}
+
+async function toggleFullscreen() {
+  if (getFullscreenElement()) {
+    try {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch {}
+  } else {
+    await enterImmersiveFullscreen();
+  }
+}
+
 sound.onMuteChange((m) => {
   btnMute.innerHTML = m ? ICON_SOUND_OFF : ICON_SOUND_ON;
+});
+
+if (btnFullscreen && isFullscreenSupported()) {
+  btnFullscreen.classList.remove('hidden');
+  syncFullscreenButton();
+  btnFullscreen.addEventListener('click', () => {
+    sound.playClick();
+    toggleFullscreen();
+  });
+}
+
+document.addEventListener('fullscreenchange', () => {
+  syncFullscreenButton();
+  window.dispatchEvent(new Event('resize'));
+});
+document.addEventListener('webkitfullscreenchange', () => {
+  syncFullscreenButton();
+  window.dispatchEvent(new Event('resize'));
+});
+window.visualViewport?.addEventListener('resize', () => {
+  window.dispatchEvent(new Event('resize'));
 });
 
 btnMute.addEventListener('click', () => {
