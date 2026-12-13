@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="./assets/portraits/mc_luginn.png" />
   <link rel="apple-touch-icon" href="./assets/portraits/mc_luginn.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=26" />
   <script type="importmap">
     {
       "imports": {
@@ -190,6 +190,24 @@
   <!-- PHYSICAL FLIPBOOK SCRAPBOOK LAYER -->
   <div id="scrapbook-layer" class="scrapbook-layer hidden" role="dialog" aria-modal="true" aria-label="Birthday Memory Scrapbook"></div>
 
-  <script type="module" src="./src/main.js?v=41"></script>
+  <!-- ANDROID-ONLY FORCE LANDSCAPE OVERLAY -->
+  <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate device to landscape">
+    <div class="rotate-card">
+      <svg class="rotate-phone-svg" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="20" y="10" width="24" height="44" rx="4.5" stroke="#d8a657" stroke-width="2.4" fill="rgba(216,166,87,0.1)" />
+        <line x1="28" y1="15" x2="36" y2="15" stroke="#e9c88b" stroke-width="2" stroke-linecap="round" />
+        <circle cx="32" cy="48" r="1.8" fill="#e9c88b" />
+        <path d="M49 20a18 18 0 0 1 3 16" stroke="#f3f1ec" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
+        <polyline points="55 32 52 37 47 34" stroke="#f3f1ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="rotate-kicker">LANDSCAPE MODE</span>
+      <h2 class="rotate-title">Rotate Your Phone</h2>
+      <p class="rotate-sub">Turn your phone sideways or tap below to switch into fullscreen landscape.</p>
+      <button id="btn-android-landscape" class="btn-cinema-primary rotate-cta" type="button">Switch to Landscape</button>
+      <p id="rotate-fallback-tip" class="rotate-fallback-tip hidden">If it does not rotate automatically, turn on Auto-Rotate or open this link in Chrome.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js?v=42"></script>
 </body>
 </html>

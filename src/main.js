@@ -49,6 +49,13 @@ const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnMute = document.getElementById('btn-mute');
 const btnReset = document.getElementById('btn-reset');
 const inappHint = document.getElementById('inapp-hint');
+const btnAndroidLandscape = document.getElementById('btn-android-landscape');
+const rotateFallbackTip = document.getElementById('rotate-fallback-tip');
+
+const isAndroid = /Android/i.test(navigator.userAgent || '');
+if (isAndroid) {
+  document.body.classList.add('is-android');
+}
 
 const isInAppBrowser = /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
 if (inappHint && isInAppBrowser) {
@@ -462,11 +469,11 @@ function resetJourney() {
 }
 
 function enterExperience(resumeSaved = false) {
-  sound.unlock();
-  sound.playClick();
   if (isTouchDevice()) {
     enterImmersiveFullscreen();
   }
+  sound.unlock();
+  sound.playClick();
 
   if (resumeSaved) {
     const saved = loadState();
@@ -601,11 +608,18 @@ function syncFullscreenButton() {
 }
 
 async function lockLandscapeBestEffort() {
+  if (!isTouchDevice() || !screen.orientation?.lock) return false;
   try {
-    if (isTouchDevice() && screen.orientation?.lock) {
-      await screen.orientation.lock('landscape');
+    await screen.orientation.lock('landscape');
+    return true;
+  } catch {
+    try {
+      await screen.orientation.lock('landscape-primary');
+      return true;
+    } catch {
+      return false;
     }
-  } catch {}
+  }
 }
 
 async function enterImmersiveFullscreen() {
@@ -619,11 +633,17 @@ async function enterImmersiveFullscreen() {
           await root.requestFullscreen();
         }
       } else if (root.webkitRequestFullscreen) {
-        root.webkitRequestFullscreen();
+        await root.webkitRequestFullscreen();
       }
     } catch {}
   }
-  await lockLandscapeBestEffort();
+  const locked = await lockLandscapeBestEffort();
+  if (isAndroid && (!locked || window.innerHeight > window.innerWidth)) {
+    setTimeout(() => {
+      lockLandscapeBestEffort();
+      window.dispatchEvent(new Event('resize'));
+    }, 80);
+  }
   if (isTouchDevice()) {
     try {
       window.scrollTo(0, 1);
@@ -657,16 +677,33 @@ if (btnFullscreen && isFullscreenSupported()) {
   });
 }
 
-document.addEventListener('fullscreenchange', () => {
+const onFullscreenChange = () => {
   syncFullscreenButton();
+  if (getFullscreenElement() && isAndroid) {
+    lockLandscapeBestEffort();
+    setTimeout(() => {
+      if (window.innerHeight > window.innerWidth) {
+        lockLandscapeBestEffort();
+      }
+      window.dispatchEvent(new Event('resize'));
+    }, 60);
+  }
   window.dispatchEvent(new Event('resize'));
-});
-document.addEventListener('webkitfullscreenchange', () => {
-  syncFullscreenButton();
-  window.dispatchEvent(new Event('resize'));
-});
+};
+
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 window.visualViewport?.addEventListener('resize', () => {
   window.dispatchEvent(new Event('resize'));
+});
+
+btnAndroidLandscape?.addEventListener('click', async () => {
+  await enterImmersiveFullscreen();
+  setTimeout(() => {
+    if (window.innerHeight > window.innerWidth && rotateFallbackTip) {
+      rotateFallbackTip.classList.remove('hidden');
+    }
+  }, 450);
 });
 
 btnMute.addEventListener('click', () => {
