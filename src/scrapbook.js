@@ -2598,8 +2598,31 @@ export class ScrapbookManager {
       }
     };
 
+    const onTouchStartViewport = (e) => {
+      if (lightboxOpen || isFlipping) return;
+      if (
+        e.target.closest('button') ||
+        e.target.closest('.sb-photo-frame') ||
+        e.target.closest('input, textarea')
+      ) {
+        return;
+      }
+      const x = e.touches?.[0]?.clientX;
+      if (typeof x === 'number' && (x < 36 || x > window.innerWidth - 36)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchMoveViewport = (e) => {
+      if (swipeStart && !lightboxOpen && !isFlipping) {
+        e.preventDefault();
+      }
+    };
+
     viewportEl?.addEventListener('pointerdown', onPointerDown);
     viewportEl?.addEventListener('pointerup', onPointerUp);
+    viewportEl?.addEventListener('touchstart', onTouchStartViewport, { passive: false });
+    viewportEl?.addEventListener('touchmove', onTouchMoveViewport, { passive: false });
 
     const onKeyDown = (e) => {
       if (destroyed) return;
@@ -2658,6 +2681,8 @@ export class ScrapbookManager {
       window.removeEventListener('resize', onResize);
       viewportEl?.removeEventListener('pointerdown', onPointerDown);
       viewportEl?.removeEventListener('pointerup', onPointerUp);
+      viewportEl?.removeEventListener('touchstart', onTouchStartViewport);
+      viewportEl?.removeEventListener('touchmove', onTouchMoveViewport);
     };
   }
 }

@@ -50,14 +50,14 @@ const btnMute = document.getElementById('btn-mute');
 const btnReset = document.getElementById('btn-reset');
 const inappHint = document.getElementById('inapp-hint');
 const btnAndroidLandscape = document.getElementById('btn-android-landscape');
+const btnContinuePortrait = document.getElementById('btn-continue-portrait');
 const rotateFallbackTip = document.getElementById('rotate-fallback-tip');
 
 const isAndroid = /Android/i.test(navigator.userAgent || '');
-if (isAndroid) {
-  document.body.classList.add('is-android');
+const isInAppBrowser = /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger|Messenger/i.test(navigator.userAgent || '');
+if (isAndroid && !isInAppBrowser) {
+  document.body.classList.add('is-android-gate');
 }
-
-const isInAppBrowser = /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
 if (inappHint && isInAppBrowser) {
   inappHint.classList.remove('hidden');
 }
@@ -700,10 +700,17 @@ window.visualViewport?.addEventListener('resize', () => {
 btnAndroidLandscape?.addEventListener('click', async () => {
   await enterImmersiveFullscreen();
   setTimeout(() => {
-    if (window.innerHeight > window.innerWidth && rotateFallbackTip) {
-      rotateFallbackTip.classList.remove('hidden');
+    if (window.innerHeight > window.innerWidth) {
+      document.body.classList.add('allow-portrait');
+      showToast('Playing in portrait. Rotate your phone anytime for landscape.');
     }
   }, 450);
+});
+
+btnContinuePortrait?.addEventListener('click', () => {
+  document.body.classList.add('allow-portrait');
+  sound.unlock();
+  sound.playClick();
 });
 
 btnMute.addEventListener('click', () => {

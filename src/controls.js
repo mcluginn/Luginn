@@ -138,9 +138,22 @@ export class StoryControls {
     this.joystickZone.addEventListener('pointerup', endJoy);
     this.joystickZone.addEventListener('pointercancel', endJoy);
 
+    const preventJoyTouch = (e) => {
+      if (this.enabled) e.preventDefault();
+    };
+    this.joystickZone.addEventListener('touchstart', preventJoyTouch, { passive: false });
+    this.joystickZone.addEventListener('touchmove', preventJoyTouch, { passive: false });
+
+    const preventSceneTouch = (e) => {
+      if (this.enabled || this.lookOnly) e.preventDefault();
+    };
+    this.canvasContainer.addEventListener('touchstart', preventSceneTouch, { passive: false });
+    this.canvasContainer.addEventListener('touchmove', preventSceneTouch, { passive: false });
+
     this.canvasContainer.addEventListener('pointerdown', (e) => {
       if (!this.enabled && !this.lookOnly) return;
       if (e.pointerId === this.joyPointerId) return;
+      if (e.pointerType === 'touch') e.preventDefault();
       this.lookPointerId = e.pointerId;
       this.lookLast.x = e.clientX;
       this.lookLast.y = e.clientY;
@@ -155,6 +168,7 @@ export class StoryControls {
 
     this.canvasContainer.addEventListener('pointermove', (e) => {
       if ((!this.enabled && !this.lookOnly) || e.pointerId !== this.lookPointerId) return;
+      if (e.pointerType === 'touch') e.preventDefault();
       const dx = e.clientX - this.lookLast.x;
       const dy = e.clientY - this.lookLast.y;
       this.lookLast.x = e.clientX;

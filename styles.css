@@ -37,6 +37,7 @@ html, body {
   color: var(--text);
   font-family: var(--sans);
   overscroll-behavior: none;
+  overscroll-behavior-x: none;
 }
 
 .hidden { display: none !important; }
@@ -2701,6 +2702,7 @@ html, body {
   justify-content: center;
   perspective: 2200px;
   padding: 8px 0;
+  touch-action: pan-y;
 }
 
 .sb-stage {
@@ -3884,7 +3886,7 @@ html, body {
 }
 
 @media (orientation: portrait) and (max-width: 900px) {
-  body.is-android .rotate-overlay {
+  body.is-android-gate:not(.allow-portrait) .rotate-overlay {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -3941,6 +3943,12 @@ html, body {
   .rotate-cta {
     margin-top: 16px;
     width: 100%;
+  }
+
+  .rotate-skip {
+    margin-top: 10px;
+    width: 100%;
+    color: rgba(243, 241, 236, 0.72);
   }
 
   .rotate-fallback-tip {
