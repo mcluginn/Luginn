@@ -110,7 +110,6 @@ export function mountDeskCameraGame(container, { backdrop, world, controls, save
             ? `
           <div class="snap-print-card">
             <img src="${snappedDataUrl}" alt="Snapshot of the loft" class="snap-print-img" />
-            <p class="exp-whisper">“Dati hinihiram ko lang camera ng mga tito ko para kalikutin yung focus ring.”</p>
           </div>
         `
             : ''
@@ -124,7 +123,7 @@ export function mountDeskCameraGame(container, { backdrop, world, controls, save
           <p class="exp-whisper" id="mon-caption">Power up the rig and pick your late-night desk glow.</p>
           <button type="button" class="btn-outline" id="btn-desk-power">Power On Rig</button>
           <div class="desk-rgb-row hidden" id="desk-rgb-row">
-            <button type="button" class="rgb-swatch active" data-rgb="#38bdf8" style="--swatch:#38bdf8">Gojo Cyan</button>
+            <button type="button" class="rgb-swatch active" data-rgb="#38bdf8" style="--swatch:#38bdf8">Cyan</button>
             <button type="button" class="rgb-swatch" data-rgb="#fbbf24" style="--swatch:#fbbf24">Warm Gold</button>
             <button type="button" class="rgb-swatch" data-rgb="#f43f5e" style="--swatch:#f43f5e">Crimson</button>
             <button type="button" class="rgb-swatch" data-rgb="#34d399" style="--swatch:#34d399">Emerald</button>
