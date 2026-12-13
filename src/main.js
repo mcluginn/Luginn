@@ -6,12 +6,12 @@ import {
   TELESCOPE_LINES
 } from './storyData.js';
 import { sound } from './audio.js';
-import { StoryControls } from './controls.js';
-import { StoryWorld } from './world.js';
+import { StoryControls } from './controls.js?v=45';
+import { StoryWorld } from './world.js?v=45';
 import { DialogueManager } from './dialogue.js';
-import { VignetteManager } from './vignettes.js';
+import { VignetteManager } from './vignettes.js?v=45';
 import { CinemaCutsceneManager } from './cutscenes.js';
-import { ScrapbookManager } from './scrapbook.js';
+import { ScrapbookManager } from './scrapbook.js?v=45';
 
 const STORAGE_KEY = 'mcluginn_birthday_capsule_v4';
 const SPAWN_POS = { x: 1.15, y: 1.58, z: 1.82 };
@@ -49,15 +49,8 @@ const btnFullscreen = document.getElementById('btn-fullscreen');
 const btnMute = document.getElementById('btn-mute');
 const btnReset = document.getElementById('btn-reset');
 const inappHint = document.getElementById('inapp-hint');
-const btnAndroidLandscape = document.getElementById('btn-android-landscape');
-const btnContinuePortrait = document.getElementById('btn-continue-portrait');
-const rotateFallbackTip = document.getElementById('rotate-fallback-tip');
 
-const isAndroid = /Android/i.test(navigator.userAgent || '');
 const isInAppBrowser = /FBAN|FBAV|Instagram|Viber|Line\/|MicroMessenger|Messenger/i.test(navigator.userAgent || '');
-if (isAndroid && !isInAppBrowser) {
-  document.body.classList.add('is-android-gate');
-}
 if (inappHint && isInAppBrowser) {
   inappHint.classList.remove('hidden');
 }
@@ -607,21 +600,6 @@ function syncFullscreenButton() {
   btnFullscreen.setAttribute('aria-label', active ? 'Exit Fullscreen' : 'Enter Fullscreen');
 }
 
-async function lockLandscapeBestEffort() {
-  if (!isTouchDevice() || !screen.orientation?.lock) return false;
-  try {
-    await screen.orientation.lock('landscape');
-    return true;
-  } catch {
-    try {
-      await screen.orientation.lock('landscape-primary');
-      return true;
-    } catch {
-      return false;
-    }
-  }
-}
-
 async function enterImmersiveFullscreen() {
   const root = document.documentElement;
   if (isFullscreenSupported() && !getFullscreenElement()) {
@@ -636,13 +614,6 @@ async function enterImmersiveFullscreen() {
         await root.webkitRequestFullscreen();
       }
     } catch {}
-  }
-  const locked = await lockLandscapeBestEffort();
-  if (isAndroid && (!locked || window.innerHeight > window.innerWidth)) {
-    setTimeout(() => {
-      lockLandscapeBestEffort();
-      window.dispatchEvent(new Event('resize'));
-    }, 80);
   }
   if (isTouchDevice()) {
     try {
@@ -679,15 +650,6 @@ if (btnFullscreen && isFullscreenSupported()) {
 
 const onFullscreenChange = () => {
   syncFullscreenButton();
-  if (getFullscreenElement() && isAndroid) {
-    lockLandscapeBestEffort();
-    setTimeout(() => {
-      if (window.innerHeight > window.innerWidth) {
-        lockLandscapeBestEffort();
-      }
-      window.dispatchEvent(new Event('resize'));
-    }, 60);
-  }
   window.dispatchEvent(new Event('resize'));
 };
 
@@ -695,22 +657,6 @@ document.addEventListener('fullscreenchange', onFullscreenChange);
 document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 window.visualViewport?.addEventListener('resize', () => {
   window.dispatchEvent(new Event('resize'));
-});
-
-btnAndroidLandscape?.addEventListener('click', async () => {
-  await enterImmersiveFullscreen();
-  setTimeout(() => {
-    if (window.innerHeight > window.innerWidth) {
-      document.body.classList.add('allow-portrait');
-      showToast('Playing in portrait. Rotate your phone anytime for landscape.');
-    }
-  }, 450);
-});
-
-btnContinuePortrait?.addEventListener('click', () => {
-  document.body.classList.add('allow-portrait');
-  sound.unlock();
-  sound.playClick();
 });
 
 btnMute.addEventListener('click', () => {

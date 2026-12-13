@@ -3,7 +3,7 @@ import { sound } from './audio.js';
 import { mountBasketballGame } from './games/basketballGame.js';
 import { mountArcadeGame } from './games/arcadeGame.js';
 import { mountRainyNightGame } from './games/rainyNightGame.js';
-import { mountDeskCameraGame } from './games/deskCameraGame.js';
+import { mountDeskCameraGame } from './games/deskCameraGame.js?v=45';
 import { mountCuriousKidGame } from './games/curiousKidGame.js';
 
 export class VignetteManager {

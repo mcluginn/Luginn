@@ -150,6 +150,21 @@ export class StoryControls {
     this.canvasContainer.addEventListener('touchstart', preventSceneTouch, { passive: false });
     this.canvasContainer.addEventListener('touchmove', preventSceneTouch, { passive: false });
 
+    const preventGlobalSwipeNav = (e) => {
+      if (!this.enabled && !this.lookOnly) return;
+      const targetEl = e.target instanceof Element ? e.target : null;
+      const interactiveUi = Boolean(
+        targetEl?.closest(
+          'button, a, input, textarea, .hud-utility-group, .interact-zone, .modal-backdrop:not(.hidden):not(.viewfinder-mode), .dialogue-overlay:not(.hidden), .scrapbook-layer:not(.hidden), .cinema-cutscene-layer:not(.hidden)'
+        )
+      );
+      if (!interactiveUi) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener('touchstart', preventGlobalSwipeNav, { passive: false });
+    document.addEventListener('touchmove', preventGlobalSwipeNav, { passive: false });
+
     this.canvasContainer.addEventListener('pointerdown', (e) => {
       if (!this.enabled && !this.lookOnly) return;
       if (e.pointerId === this.joyPointerId) return;
@@ -180,7 +195,8 @@ export class StoryControls {
         this.glide = null;
       }
 
-      const sensitivity = e.pointerType === 'touch' ? 0.0044 : 0.0032;
+      const isPortrait = window.innerWidth < window.innerHeight;
+      const sensitivity = e.pointerType === 'touch' ? (isPortrait ? 0.0072 : 0.0052) : 0.0032;
       this.yaw -= dx * sensitivity;
       this.pitch = Math.max(-0.55, Math.min(0.55, this.pitch - dy * sensitivity));
     });

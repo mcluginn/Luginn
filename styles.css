@@ -38,6 +38,7 @@ html, body {
   font-family: var(--sans);
   overscroll-behavior: none;
   overscroll-behavior-x: none;
+  touch-action: manipulation;
 }
 
 .hidden { display: none !important; }
@@ -358,7 +359,7 @@ html, body {
 
 .joystick-zone {
   position: absolute;
-  left: calc(18px + var(--sal));
+  left: calc(26px + var(--sal));
   bottom: calc(18px + var(--sab));
   width: 96px;
   height: 96px;
@@ -3876,93 +3877,6 @@ html, body {
   color: var(--gold-soft);
   opacity: 0.85;
   margin-bottom: 4px;
-}
-
-/* ========================================================
-   ANDROID-ONLY FORCE LANDSCAPE OVERLAY
-   ======================================================== */
-.rotate-overlay {
-  display: none;
-}
-
-@media (orientation: portrait) and (max-width: 900px) {
-  body.is-android-gate:not(.allow-portrait) .rotate-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    background: radial-gradient(circle at 50% 42%, #151b2a 0%, #090c14 75%, #05070c 100%);
-    pointer-events: auto;
-    touch-action: none;
-  }
-
-  .rotate-card {
-    max-width: 320px;
-    width: 100%;
-    text-align: center;
-    padding: 26px 22px;
-    border-radius: 16px;
-    border: 1px solid rgba(216, 166, 87, 0.34);
-    background: rgba(14, 18, 28, 0.9);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-  }
-
-  .rotate-phone-svg {
-    display: block;
-    margin: 0 auto 14px;
-    animation: rotatePhoneHint 2.4s ease-in-out infinite;
-    transform-origin: center;
-  }
-
-  .rotate-kicker {
-    display: block;
-    font-size: 0.66rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-
-  .rotate-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.45rem;
-    color: #ffffff;
-    margin-bottom: 8px;
-  }
-
-  .rotate-sub {
-    font-size: 0.86rem;
-    line-height: 1.5;
-    color: rgba(243, 241, 236, 0.78);
-  }
-
-  .rotate-cta {
-    margin-top: 16px;
-    width: 100%;
-  }
-
-  .rotate-skip {
-    margin-top: 10px;
-    width: 100%;
-    color: rgba(243, 241, 236, 0.72);
-  }
-
-  .rotate-fallback-tip {
-    margin-top: 10px;
-    font-size: 0.74rem;
-    line-height: 1.45;
-    color: var(--gold-soft);
-  }
-}
-
-@keyframes rotatePhoneHint {
-  0%, 15% { transform: rotate(0deg); }
-  55%, 80% { transform: rotate(-90deg); }
-  100% { transform: rotate(0deg); }
 }
 
 /* ========================================================
