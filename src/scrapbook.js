@@ -1650,11 +1650,6 @@ const BOOK_STOPS = [
           tilt: '1.8deg',
           style: 'right: 6%; top: 14%; width: 41%; z-index: 5;'
         })}
-
-        ${renderEditorialNote(
-          ['Two helmets by the water and quiet night swims after long weeks.'],
-          { style: 'left: 8%; right: 8%; bottom: 2%; z-index: 7;', tilt: '0.6deg', tone: 'dark' }
-        )}
       `
     })
   },
